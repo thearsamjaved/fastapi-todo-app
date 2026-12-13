@@ -1,0 +1,5 @@
+# Copy to /etc/caddy/Caddyfile and use your VM's DNS name.
+# Caddy gets and renews the HTTPS certificate by itself.
+YOUR-NAME.YOUR-REGION.cloudapp.azure.com {
+	reverse_proxy 127.0.0.1:8000
+}

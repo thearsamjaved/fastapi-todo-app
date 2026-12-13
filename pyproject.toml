@@ -1,0 +1,28 @@
+[project]
+name = "todo-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "TheArsamJaved", email = "arsamjavid@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncio>=4.0.0",
+    "fastapi[standard]>=0.143.0",
+    "httpx2>=2.16.0",
+    "psycopg[binary]>=3.3.6",
+    "pwdlib[argon2]>=0.3.1",
+    "pyjwt[crypto]>=2.15.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "sqlalchemy>=2.1.4",
+]
+
+[project.scripts]
+todo-app = "todo_app:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"

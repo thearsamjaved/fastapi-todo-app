@@ -1,0 +1,19 @@
+# Copy to /etc/systemd/system/todo-api.service
+# If your VM user is not "azureuser", change it in the three places below.
+[Unit]
+Description=To-do API
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+User=azureuser
+WorkingDirectory=/home/azureuser/todo-api
+# Only reachable from inside the VM. Caddy accepts the outside traffic.
+ExecStart=/home/azureuser/todo-api/.venv/bin/uvicorn todo_app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
