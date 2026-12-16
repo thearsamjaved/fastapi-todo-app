@@ -12,6 +12,7 @@ dependencies = [
     "asyncio>=4.0.0",
     "fastapi[standard]>=0.143.0",
     "httpx2>=2.16.0",
+    "mssql-python>=1.0",
     "psycopg[binary]>=3.3.6",
     "pwdlib[argon2]>=0.3.1",
     "pyjwt[crypto]>=2.15.1",

@@ -1,23 +1,30 @@
 # To-do API
 
-FastAPI backend with PostgreSQL, used by the Cloudpath React app.
+FastAPI backend with PostgreSQL or Azure SQL Database, used by the Cloudpath React app.
 
 ## Environment variables
 
 | Name | Required | Purpose |
 | --- | --- | --- |
 | `JWT_SECRET` | Yes | Signs login tokens. Generate one with `openssl rand -hex 32`. |
+| `DB_TYPE` | No | `postgresql` (default) or `mssql` for Azure SQL Database or SQL Server |
 | `DB_HOST` | Yes* | Database server. `localhost` when PostgreSQL is on the same machine |
 | `DB_NAME` | Yes* | Database name |
 | `DB_USER` | Yes* | Database username |
 | `DB_PASSWORD` | Yes* | Database password, entered as is |
-| `DB_PORT` | No | Defaults to `5432` |
+| `DB_PORT` | No | Defaults to `5432` for PostgreSQL and `1433` for SQL Server |
 | `DB_SSLMODE` | No | Not needed for `localhost`. Use `require` for a remote database |
 | `DATABASE_URL` | No | `postgresql://user:password@host:5432/database` |
 
 \* Not needed if `DATABASE_URL` is set. Any `DB_*` value that is set replaces that part of the URL.
 
 The app stops at startup and names the variable if a required one is missing.
+
+## Azure SQL Database
+
+Set `DB_TYPE=mssql`, use the server name ending in `.database.windows.net` as `DB_HOST`, and a SQL login as `DB_USER` and `DB_PASSWORD`. The connection is always encrypted and the server's certificate is checked. No system packages are needed: the `mssql-python` driver includes its own.
+
+With a private endpoint, keep `DB_HOST` as the normal `.database.windows.net` name. The private DNS zone points it to the private IP, and the certificate matches that name.
 
 ## Run locally
 

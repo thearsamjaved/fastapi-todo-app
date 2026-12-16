@@ -11,6 +11,12 @@ from sqlalchemy.engine import URL, make_url
 
 load_dotenv(Path(__file__).resolve().parents[2] / '.env')
 
+# DB_TYPE picks the database. Each has its SQLAlchemy driver and default port.
+DATABASES = {
+    'postgresql': ('postgresql+psycopg', 5432),
+    'mssql': ('mssql+mssqlpython', 1433),  # Azure SQL Database and SQL Server
+}
+
 
 def _read(name: str) -> str | None:
     return os.getenv(name, '').strip() or None
@@ -32,14 +38,22 @@ def get_database_url() -> URL:
             database_url = database_url.replace('postgres://', 'postgresql://', 1)
         url = make_url(database_url)
     else:
+        db_type = (_read('DB_TYPE') or 'postgresql').lower()
+        if db_type not in DATABASES:
+            raise RuntimeError(f'DB_TYPE must be one of: {", ".join(DATABASES)}')
+        driver, port = DATABASES[db_type]
         url = URL.create(
-            'postgresql',
+            driver,
             host=_required('DB_HOST'),
+            port=port,
             database=_required('DB_NAME'),
             username=_required('DB_USER'),
             # Not stripped: spaces can be part of a password.
             password=os.getenv('DB_PASSWORD') or _required('DB_PASSWORD'),
         )
+        if db_type == 'mssql':
+            # Encrypt the connection and check the server's certificate, as Azure SQL requires.
+            url = url.update_query_dict({'Encrypt': 'yes', 'TrustServerCertificate': 'no'})
 
     port = _read('DB_PORT')
     overrides = {
